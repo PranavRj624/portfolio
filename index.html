@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="violet">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pranav Raj | DevOps & Cloud Infrastructure Engineer</title>
+  <meta name="description"
+    content="Interactive DevOps & Cloud Infrastructure portfolio of Pranav Raj — Linux administration, Git/CI workflows, cloud platforms (AWS, Azure, GCP), Python/Bash automation, and real-time telemetry systems." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <!-- Ambient Infrastructure Canvas & Grid -->
+  <canvas id="infra-canvas" aria-hidden="true"></canvas>
+  <div class="bg-grid-overlay" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
+
+  <!-- Scroll Progress Telemetry Bar -->
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scroll-progress"></div>
+  </div>
+
+  <!-- Top Control Plane Header -->
+  <header class="control-plane-header" id="top-header">
+    <div class="header-inner">
+      <a href="#opening" class="brand-cluster" aria-label="Pranav Raj Home">
+        <span class="status-beacon" aria-hidden="true"></span>
+        <span class="brand-mono">pranav<span class="accent">@</span>devops-node</span>
+        <span class="cluster-pill">kochi-prod-01</span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Primary Navigation">
+        <a href="#pipeline" class="nav-link"><span class="nav-idx">01.</span>Pipeline</a>
+        <a href="#skills" class="nav-link"><span class="nav-idx">02.</span>Stack</a>
+        <a href="#projects" class="nav-link"><span class="nav-idx">03.</span>Deployments</a>
+        <a href="#experience" class="nav-link"><span class="nav-idx">04.</span>Uptime Log</a>
+        <a href="#credentials" class="nav-link"><span class="nav-idx">05.</span>Certs</a>
+        <a href="#contact" class="nav-link"><span class="nav-idx">06.</span>Dispatch</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="cmd-trigger" id="cmd-palette-btn" type="button" title="Open Command Palette (Ctrl+K)">
+          <span class="cmd-icon">&gt;_</span>
+          <span class="cmd-label">Commands</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+
+        <div class="theme-menu" id="theme-menu">
+          <button
+            type="button"
+            class="theme-menu-trigger"
+            id="theme-menu-btn"
+            aria-haspopup="true"
+            aria-expanded="false"
+            aria-controls="theme-menu-dropdown"
+            title="Switch Colour Theme"
+          >
+            <span class="theme-swatch" id="active-theme-swatch"></span>
+            <span class="theme-menu-label" id="active-theme-label">Violet</span>
+            <span class="theme-caret" aria-hidden="true">&#9662;</span>
+          </button>
+
+          <div class="theme-dropdown" id="theme-menu-dropdown" role="menu" aria-label="Colour Themes" hidden>
+            <div class="theme-dropdown-title">COLOUR THEME</div>
+            <button type="button" class="theme-option active" role="menuitemradio" aria-checked="true" data-set-theme="violet">
+              <span class="theme-swatch swatch-violet"></span>
+              <span class="theme-opt-text">
+                <strong>Midnight Violet</strong>
+                <small>Deep obsidian &amp; electric indigo</small>
+              </span>
+            </button>
+            <button type="button" class="theme-option" role="menuitemradio" aria-checked="false" data-set-theme="light">
+              <span class="theme-swatch swatch-light"></span>
+              <span class="theme-opt-text">
+                <strong>Editorial Light</strong>
+                <small>Off-white &amp; cobalt sky</small>
+              </span>
+            </button>
+            <button type="button" class="theme-option" role="menuitemradio" aria-checked="false" data-set-theme="emerald">
+              <span class="theme-swatch swatch-emerald"></span>
+              <span class="theme-opt-text">
+                <strong>Matrix Ops Emerald</strong>
+                <small>Dark ops &amp; emerald green</small>
+              </span>
+            </button>
+            <button type="button" class="theme-option" role="menuitemradio" aria-checked="false" data-set-theme="amber">
+              <span class="theme-swatch swatch-amber"></span>
+              <span class="theme-opt-text">
+                <strong>Warm Obsidian</strong>
+                <small>Charcoal &amp; amber gold</small>
+              </span>
+            </button>
+            <button type="button" class="theme-option" role="menuitemradio" aria-checked="false" data-set-theme="monochrome">
+              <span class="theme-swatch swatch-monochrome"></span>
+              <span class="theme-opt-text">
+                <strong>Carbon &amp; Silver</strong>
+                <small>Minimalist dark monochrome</small>
+              </span>
+            </button>
+            <button type="button" class="theme-option" role="menuitemradio" aria-checked="false" data-set-theme="cyan">
+              <span class="theme-swatch swatch-cyan"></span>
+              <span class="theme-opt-text">
+                <strong>Cyber Cyan</strong>
+                <small>Classic dark navy &amp; cyan</small>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Toggle Menu"
+          aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Live SRE Telemetry Ticker Strip -->
+    <div class="telemetry-strip">
+      <div class="telemetry-strip-inner">
+        <div class="tele-item">
+          <span class="tele-dot ok"></span>
+          <span>SYSTEM: <strong>ONLINE</strong></span>
+        </div>
+        <div class="tele-item">
+          <span class="tele-label">REGION:</span>
+          <span class="tele-val">ap-south-kochi (IN)</span>
+        </div>
+        <div class="tele-item">
+          <span class="tele-label">LOCAL_IST:</span>
+          <span class="tele-val" id="live-clock">--:--:--</span>
+        </div>
+        <div class="tele-item">
+          <span class="tele-label">SESSION_UPTIME:</span>
+          <span class="tele-val" id="session-uptime">00m 00s</span>
+        </div>
+        <div class="tele-item hide-sm">
+          <span class="tele-label">PIPELINE:</span>
+          <span class="tele-val accent-text">Zoople DevOps+AI [4/4 Core Modules]</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- OPENING STAGE (ONLY NAME IN LARGE DISPLAY FONT) -->
+    <section id="opening" class="opening-stage" aria-label="Pranav Raj Introduction">
+      <div class="opening-sticky">
+        <h1 class="opening-name" id="opening-name">Pranav Raj</h1>
+      </div>
+    </section>
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge hero-flow" style="--flow-delay: 0ms">
+            <span class="pulse-ring"></span>
+            <span>READY FOR DEVOPS &amp; CLOUD INFRASTRUCTURE ROLES</span>
+          </div>
+
+          <h2 class="hero-title hero-flow" style="--flow-delay: 70ms">
+            <span class="greeting-line">Hello World, I'm</span>
+            <span class="name-gradient">Pranav Raj</span>
+          </h2>
+
+          <div class="typing-role-wrap hero-flow" style="--flow-delay: 130ms">
+            <span class="prompt-prefix">$ role --current</span>
+            <span class="typing-line"><span class="typing-role" id="typing-role"></span><span
+                class="typing-cursor">|</span></span>
+          </div>
+
+          <p class="hero-summary hero-flow" style="--flow-delay: 190ms">
+            Electrical &amp; Computer Engineering undergraduate specializing in <strong>DevOps Engineering with
+              AI</strong>.
+            Trained across the DevOps delivery lifecycle, multi-cloud infrastructure (<strong>AWS, Azure, GCP</strong>),
+            <strong>Linux administration</strong>, and <strong>Git/CI workflows</strong> — backed by hands-on Python
+            scripting,
+            real-time Firebase telemetry, and critical power substation reliability operations.
+          </p>
+
+          <div class="hero-cta-row hero-flow" style="--flow-delay: 250ms">
+            <a href="#projects" class="btn btn-primary">
+              <span>Inspect Deployments</span>
+              <span class="btn-arrow">-&gt;</span>
+            </a>
+            <a href="#contact" class="btn btn-secondary">
+              <span>Open Dispatch Channel</span>
+            </a>
+            <button type="button" class="btn btn-ghost" id="hero-run-pipeline-btn">
+              <span class="play-tri">&#9654;</span>
+              <span>Run CI/CD Demo</span>
+            </button>
+          </div>
+
+          <!-- Quick SRE Metric Cards -->
+          <div class="hero-metrics hero-flow" style="--flow-delay: 310ms">
+            <div class="metric-chip">
+              <span class="metric-val" data-count="110">0</span><span class="metric-unit">kV</span>
+              <span class="metric-lbl">Substation Telemetry Ops</span>
+            </div>
+            <div class="metric-chip">
+              <span class="metric-val" data-count="6">0</span><span class="metric-unit">+</span>
+              <span class="metric-lbl">Certs &amp; Tech Simulations</span>
+            </div>
+            <div class="metric-chip">
+              <span class="metric-val" data-count="4">0</span><span class="metric-unit">x</span>
+              <span class="metric-lbl">Core DevOps Modules Done</span>
+            </div>
+            <div class="metric-chip">
+              <span class="metric-val" data-count="99">0</span><span class="metric-unit">.9%</span>
+              <span class="metric-lbl">Fault-Tolerance Mindset</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE DEVOPS TERMINAL -->
+        <div class="hero-terminal-wrap hero-flow" style="--flow-delay: 160ms">
+          <div class="terminal-window" id="interactive-terminal">
+            <div class="terminal-chrome">
+              <div class="window-dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+              </div>
+              <div class="terminal-title">pranav@kochi-prod-01: ~/portfolio (bash)</div>
+              <button class="terminal-clear-btn" id="terminal-clear-btn" type="button"
+                title="Clear terminal">clear</button>
+            </div>
+
+            <div class="terminal-body" id="terminal-output" tabindex="0" aria-live="polite">
+              <!-- Initial boot lines injected by JS -->
+            </div>
+
+            <div class="terminal-quick-cmds" aria-label="Quick terminal commands">
+              <span class="quick-label">Try:</span>
+              <button type="button" class="cmd-chip" data-cmd="whoami">whoami</button>
+              <button type="button" class="cmd-chip" data-cmd="neofetch">neofetch</button>
+              <button type="button" class="cmd-chip" data-cmd="ls skills/">ls skills/</button>
+              <button type="button" class="cmd-chip" data-cmd="cat indonav.yaml">cat indonav.yaml</button>
+              <button type="button" class="cmd-chip" data-cmd="git log">git log</button>
+              <button type="button" class="cmd-chip" data-cmd="help">help</button>
+            </div>
+
+            <form class="terminal-input-row" id="terminal-form" autocomplete="off">
+              <label for="terminal-input" class="terminal-prompt">
+                <span class="p-user">pranav</span><span class="p-at">@</span><span class="p-host">devops</span>:<span
+                  class="p-dir">~</span>$
+              </label>
+              <input type="text" id="terminal-input" class="terminal-input"
+                placeholder="Type a command (e.g. help, skills, deploy, theme light)..." spellcheck="false"
+                aria-label="Interactive terminal input" />
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE CI/CD PIPELINE SECTION -->
+    <section id="pipeline" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-tag">// 01. DELIVERY WORKFLOW</div>
+          <h2 class="section-title">Interactive CI/CD &amp; Ops Pipeline</h2>
+          <p class="section-subtitle">
+            Click any stage to inspect capabilities or trigger a live simulated build &amp; deployment run across
+            Pranav's core engineering workflow.
+          </p>
+        </div>
+
+        <div class="pipeline-console reveal">
+          <div class="pipeline-toolbar">
+            <div class="pipeline-meta">
+              <span class="badge-mono">branch: <strong>main</strong></span>
+              <span class="badge-mono">runner: <strong>ubuntu-latest</strong></span>
+              <span class="badge-mono" id="pipeline-status-badge">status: <strong
+                  class="status-ready">IDLE</strong></span>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="trigger-pipeline-btn">
+              <span>&#9654; Trigger Pipeline Run</span>
+            </button>
+          </div>
+
+          <!-- Pipeline Graph Stages -->
+          <div class="pipeline-stages" id="pipeline-stages">
+            <button type="button" class="stage-node active" data-stage="0">
+              <div class="stage-head">
+                <span class="stage-num">01</span>
+                <span class="stage-led" id="led-0"></span>
+              </div>
+              <div class="stage-name">Source &amp; Git</div>
+              <div class="stage-tools">GitFlow • GitHub • GitLab</div>
+            </button>
+
+            <div class="stage-connector" aria-hidden="true"><span class="packet"></span></div>
+
+            <button type="button" class="stage-node" data-stage="1">
+              <div class="stage-head">
+                <span class="stage-num">02</span>
+                <span class="stage-led" id="led-1"></span>
+              </div>
+              <div class="stage-name">Linux &amp; Shell</div>
+              <div class="stage-tools">Bash • Cron • SSH • Perms</div>
+            </button>
+
+            <div class="stage-connector" aria-hidden="true"><span class="packet"></span></div>
+
+            <button type="button" class="stage-node" data-stage="2">
+              <div class="stage-head">
+                <span class="stage-num">03</span>
+                <span class="stage-led" id="led-2"></span>
+              </div>
+              <div class="stage-name">Automate &amp; CI</div>
+              <div class="stage-tools">Python • GitHub Actions • SQL</div>
+            </button>
+
+            <div class="stage-connector" aria-hidden="true"><span class="packet"></span></div>
+
+            <button type="button" class="stage-node" data-stage="3">
+              <div class="stage-head">
+                <span class="stage-num">04</span>
+                <span class="stage-led" id="led-3"></span>
+              </div>
+              <div class="stage-name">Cloud Deploy</div>
+              <div class="stage-tools">AWS • Azure/GCP • Render</div>
+            </button>
+
+            <div class="stage-connector" aria-hidden="true"><span class="packet"></span></div>
+
+            <button type="button" class="stage-node" data-stage="4">
+              <div class="stage-head">
+                <span class="stage-num">05</span>
+                <span class="stage-led" id="led-4"></span>
+              </div>
+              <div class="stage-name">Telemetry &amp; SRE</div>
+              <div class="stage-tools">Firebase • Logs • Fault-Tolerance</div>
+            </button>
+          </div>
+
+          <!-- Stage Detail + Live Build Logs -->
+          <div class="pipeline-split">
+            <div class="stage-inspector" id="stage-inspector">
+              <div class="inspector-kicker">STAGE MANIFEST</div>
+              <h3 id="inspector-title">01. Source Control &amp; Collaboration</h3>
+              <p id="inspector-desc">
+                Structured branching strategies (GitFlow &amp; Trunk-Based Development), clean commit history
+                management, rebasing, and repository workflows across GitHub, GitLab, and Bitbucket.
+              </p>
+              <div class="inspector-tags" id="inspector-tags">
+                <span>git init/clone/rebase</span>
+                <span>GitFlow</span>
+                <span>Trunk-Based Dev</span>
+                <span>GitHub Actions</span>
+                <span>GitLab CI Basics</span>
+              </div>
+            </div>
+
+            <div class="pipeline-logs-panel">
+              <div class="logs-header">
+                <span>LIVE RUNNER OUTPUT</span>
+                <span class="logs-timer" id="logs-timer">0.00s</span>
+              </div>
+              <pre class="logs-body"
+                id="pipeline-logs">[system] Pipeline runner ready. Click "Trigger Pipeline Run" to execute workflow...</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TECHNICAL SKILLS & INFRASTRUCTURE MATRIX -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-tag">// 02. INFRASTRUCTURE STACK</div>
+          <h2 class="section-title">Technical Skills Matrix</h2>
+          <p class="section-subtitle">
+            Filterable competency modules spanning cloud foundations, Linux system internals, version control, and
+            automation scripting.
+          </p>
+        </div>
+
+        <div class="filter-bar reveal" role="tablist" aria-label="Filter Skills by Domain">
+          <button type="button" class="filter-btn active" data-skill-filter="all">All Modules (4)</button>
+          <button type="button" class="filter-btn" data-skill-filter="cloud">Cloud &amp; DevOps</button>
+          <button type="button" class="filter-btn" data-skill-filter="linux">Linux Admin</button>
+          <button type="button" class="filter-btn" data-skill-filter="vcs">Git &amp; CI/CD</button>
+          <button type="button" class="filter-btn" data-skill-filter="scripting">Scripting &amp; DB</button>
+        </div>
+
+        <div class="skills-grid" id="skills-grid">
+          <!-- Card 1: DevOps & Cloud -->
+          <article class="skill-card reveal" data-skill-cat="cloud">
+            <div class="skill-card-top">
+              <span class="skill-icon">{ AWS / CLOUD }</span>
+              <span class="skill-status">ACTIVE</span>
+            </div>
+            <h3>DevOps &amp; Cloud Fundamentals</h3>
+            <p class="skill-desc">Foundational cloud architecture, compute paradigms, and delivery lifecycle
+              orchestration.</p>
+            <ul class="skill-tags">
+              <li>DevOps Lifecycle &amp; Delivery Pipelines</li>
+              <li>IaaS / PaaS / SaaS Models</li>
+              <li>Virtualization vs. Containers vs. Serverless</li>
+              <li>AWS (Resource Setup &amp; Core Services)</li>
+              <li>Azure &amp; GCP (Overview)</li>
+              <li>Render Cloud Hosting</li>
+            </ul>
+            <div class="skill-meter">
+              <div class="meter-label"><span>Cloud Readiness</span><span>85%</span></div>
+              <div class="meter-track">
+                <div class="meter-fill" style="--target: 85%"></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2: Linux Administration -->
+          <article class="skill-card reveal" data-skill-cat="linux">
+            <div class="skill-card-top">
+              <span class="skill-icon">$ /bin/bash</span>
+              <span class="skill-status">CORE</span>
+            </div>
+            <h3>Linux Administration</h3>
+            <p class="skill-desc">OS internals, access governance, network diagnostics, task automation, and log
+              debugging.</p>
+            <ul class="skill-tags">
+              <li>Linux File System Structure</li>
+              <li>User/Group &amp; Permission Management</li>
+              <li>Process &amp; System Monitoring</li>
+              <li>Networking Commands &amp; SSH Remote Access</li>
+              <li>Shell Scripting Basics</li>
+              <li>Cron Jobs &amp; Task Scheduling</li>
+              <li>Log Troubleshooting</li>
+            </ul>
+            <div class="skill-meter">
+              <div class="meter-label"><span>SysAdmin Proficiency</span><span>88%</span></div>
+              <div class="meter-track">
+                <div class="meter-fill" style="--target: 88%"></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3: Version Control & Workflows -->
+          <article class="skill-card reveal" data-skill-cat="vcs">
+            <div class="skill-card-top">
+              <span class="skill-icon">git:main*</span>
+              <span class="skill-status">VERIFIED</span>
+            </div>
+            <h3>Version Control &amp; Workflows</h3>
+            <p class="skill-desc">Collaborative source control, branching topologies, and automated CI pipeline
+              triggers.</p>
+            <ul class="skill-tags">
+              <li>Git (Init, Clone, Add, Commit, Push, Pull)</li>
+              <li>Branching, Merging &amp; Rebasing</li>
+              <li>GitFlow &amp; Trunk-Based Development</li>
+              <li>GitHub, GitLab &amp; Bitbucket</li>
+              <li>GitHub Actions &amp; GitLab CI Basics</li>
+            </ul>
+            <div class="skill-meter">
+              <div class="meter-label"><span>Workflow Hygiene</span><span>90%</span></div>
+              <div class="meter-track">
+                <div class="meter-fill" style="--target: 90%"></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 4: Scripting & Databases -->
+          <article class="skill-card reveal" data-skill-cat="scripting">
+            <div class="skill-card-top">
+              <span class="skill-icon">py &amp; sql()</span>
+              <span class="skill-status">PRODUCTION</span>
+            </div>
+            <h3>Scripting &amp; Databases</h3>
+            <p class="skill-desc">Automation scripts, data preprocessing, relational schemas, and real-time cloud state
+              sync.</p>
+            <ul class="skill-tags">
+              <li>Python (Workflow Automation &amp; Data Cleaning)</li>
+              <li>Bash / Shell Scripting</li>
+              <li>SQL (MySQL)</li>
+              <li>Firebase Realtime Database</li>
+              <li>C (Arduino / Embedded)</li>
+            </ul>
+            <div class="skill-meter">
+              <div class="meter-label"><span>Automation &amp; Data</span><span>86%</span></div>
+              <div class="meter-track">
+                <div class="meter-fill" style="--target: 86%"></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS & LIVE TELEMETRY SIMULATOR -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-tag">// 03. PRODUCTION DEPLOYMENTS &amp; LABS</div>
+          <h2 class="section-title">Featured Systems &amp; Telemetry</h2>
+          <p class="section-subtitle">
+            Hands-on cloud deployments, real-time positioning telemetry, and automated analytics workflows.
+          </p>
+        </div>
+
+        <!-- Flagship Project: INDONAV with Live Interactive Telemetry Map -->
+        <div class="flagship-card reveal">
+          <div class="flagship-info">
+            <div class="project-badges">
+              <span class="p-badge primary">FLAGSHIP DEPLOYMENT</span>
+              <span class="p-badge">Full-Stack &amp; Cloud Deployment</span>
+              <span class="p-badge live"><span class="tele-dot ok"></span>Firebase Sync</span>
+            </div>
+
+            <h3>INDONAV — Real-Time Hospital Indoor Navigation &amp; Telemetry Platform</h3>
+            <p class="project-lead">
+              End-to-end indoor positioning platform engineered for GPS-denied hospital environments, synchronizing edge
+              IMU &amp; Pedestrian Dead Reckoning (PDR) sensor streams with low-latency Firebase cloud infrastructure.
+            </p>
+
+            <ul class="project-bullets">
+              <li>
+                <strong>Cloud State Synchronization:</strong> Architected real-time coordinate sync and low-latency
+                state updates via Firebase Realtime Database.
+              </li>
+              <li>
+                <strong>Administrative Telemetry Dashboard:</strong> Built an Android Studio control console for live
+                node coordinate tracking and automated location simulation across complex hospital zones.
+              </li>
+              <li>
+                <strong>Edge-to-Cloud Data Pipeline:</strong> Integrated IMU and PDR sensor streams with backend
+                pipelines for continuous, fault-tolerant indoor tracking.
+              </li>
+            </ul>
+
+            <div class="tech-pill-row">
+              <span>Firebase Realtime DB</span>
+              <span>Android Studio</span>
+              <span>IMU + PDR Telemetry</span>
+              <span>Cloud Sync Pipelines</span>
+              <span>Node Simulation</span>
+            </div>
+
+            <div class="project-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="toggle-manifest-btn">
+                <span>Inspect Architecture YAML</span>
+              </button>
+              <a href="https://github.com/PranavRj624" target="_blank" rel="noopener noreferrer"
+                class="btn btn-secondary btn-sm">
+                <span>GitHub Profile -&gt;</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Interactive Indoor Telemetry Simulator Widget -->
+          <div class="telemetry-simulator">
+            <div class="sim-header">
+              <div class="sim-title">
+                <span class="tele-dot ok"></span>
+                <span>INDONAV LIVE TELEMETRY CONSOLE</span>
+              </div>
+              <button type="button" class="sim-toggle-btn active" id="sim-toggle-btn">Pause Stream</button>
+            </div>
+
+            <div class="sim-zone-tabs" role="tablist" aria-label="Hospital Facility Zones">
+              <button type="button" class="zone-btn active" data-zone="icu">ICU Wing</button>
+              <button type="button" class="zone-btn" data-zone="opd">OPD Lobby</button>
+              <button type="button" class="zone-btn" data-zone="er">Emergency Bay</button>
+            </div>
+
+            <div class="sim-map-viewport" id="sim-map-viewport">
+              <svg viewBox="0 0 360 210" class="floorplan-svg" aria-label="Hospital Indoor Navigation Floorplan">
+                <!-- Floor Grid -->
+                <defs>
+                  <pattern id="smallGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+                    <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="0.8" />
+                  </pattern>
+                </defs>
+                <rect width="360" height="210" fill="url(#smallGrid)" />
+                <!-- Rooms / Corridors -->
+                <rect x="16" y="16" width="100" height="72" rx="4" class="fp-room" />
+                <text x="26" y="34" class="fp-label">TRIAGE-A</text>
+                <rect x="132" y="16" width="110" height="72" rx="4" class="fp-room" />
+                <text x="142" y="34" class="fp-label">CORRIDOR-N</text>
+                <rect x="256" y="16" width="88" height="72" rx="4" class="fp-room" />
+                <text x="266" y="34" class="fp-label">ICU-POD</text>
+
+                <rect x="16" y="122" width="145" height="72" rx="4" class="fp-room" />
+                <text x="26" y="140" class="fp-label">DIAGNOSTICS</text>
+                <rect x="178" y="122" width="166" height="72" rx="4" class="fp-room" />
+                <text x="188" y="140" class="fp-label">MAIN LOBBY / ER</text>
+
+                <!-- Sensor Path Trace -->
+                <polyline id="sim-path-trace" points="50,105 180,105 280,55" fill="none" class="fp-trace" />
+                <!-- Anchor Beacons -->
+                <circle cx="40" cy="52" r="4" class="fp-anchor" />
+                <circle cx="185" cy="52" r="4" class="fp-anchor" />
+                <circle cx="300" cy="52" r="4" class="fp-anchor" />
+                <circle cx="90" cy="158" r="4" class="fp-anchor" />
+                <circle cx="265" cy="158" r="4" class="fp-anchor" />
+
+                <!-- Moving Tracked Node -->
+                <g id="sim-node-group" transform="translate(180, 105)">
+                  <circle r="14" class="fp-node-halo" />
+                  <circle r="5" class="fp-node-core" />
+                </g>
+              </svg>
+            </div>
+
+            <div class="sim-metrics-bar">
+              <div class="sim-metric">
+                <span class="sm-k">NODE_COORDS</span>
+                <span class="sm-v" id="sim-coords">X: 18.0m | Y: 10.5m</span>
+              </div>
+              <div class="sim-metric">
+                <span class="sm-k">IMU_HEADING</span>
+                <span class="sm-v" id="sim-heading">092° E</span>
+              </div>
+              <div class="sim-metric">
+                <span class="sm-k">FIREBASE_RTT</span>
+                <span class="sm-v ok" id="sim-latency">18ms</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Secondary Simulation & Automation Labs -->
+        <div class="labs-grid">
+          <article class="lab-card reveal">
+            <div class="lab-top">
+              <span class="lab-tag">TATA (Forage) • Simulation</span>
+              <span class="lab-status">AUTOMATED</span>
+            </div>
+            <h3>GenAI Powered Data Analytics &amp; Workflow Optimization</h3>
+            <p>
+              Built automated Python scripts generated via GenAI workflows to streamline data preprocessing, cleaning,
+              and structural summarization of unstructured datasets.
+            </p>
+            <div class="tech-pill-row">
+              <span>Python</span>
+              <span>Workflow Automation</span>
+              <span>GenAI Scripting</span>
+              <span>Data Cleaning</span>
+            </div>
+          </article>
+
+          <article class="lab-card reveal" style="--delay: 100ms">
+            <div class="lab-top">
+              <span class="lab-tag">Deloitte (Forage) • Simulation</span>
+              <span class="lab-status">TELEMETRY</span>
+            </div>
+            <h3>Telemetry Data Modeling &amp; Business Dashboards</h3>
+            <p>
+              Executed structured telemetry data modeling pipelines and translated operational datasets into interactive
+              executive observability dashboards in Tableau.
+            </p>
+            <div class="tech-pill-row">
+              <span>Telemetry Modeling</span>
+              <span>Tableau Dashboards</span>
+              <span>Data Pipelines</span>
+              <span>KPI Analytics</span>
+            </div>
+          </article>
+
+          <article class="lab-card reveal" style="--delay: 200ms">
+            <div class="lab-top">
+              <span class="lab-tag">GitHub • Open Source</span>
+              <span class="lab-status">ACTIVE</span>
+            </div>
+            <h3>Automation Scripts, Lab Configs &amp; Embedded Builds</h3>
+            <p>
+              Repository hub for Python automation utilities, Bash/Shell practice scripts, MySQL schema labs, and
+              IoT/Arduino embedded telemetry experiments.
+            </p>
+            <div class="tech-pill-row">
+              <span>GitHub</span>
+              <span>Bash / Shell</span>
+              <span>MySQL</span>
+              <span>C (Arduino)</span>
+            </div>
+            <a href="https://github.com/PranavRj624" target="_blank" rel="noopener noreferrer" class="lab-link">
+              github.com/PranavRj624 -&gt;
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- INFRASTRUCTURE & ENGINEERING EXPERIENCE (SRE UPTIME LOG) -->
+    <section id="experience" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-tag">// 04. INFRASTRUCTURE &amp; RELIABILITY LOG</div>
+          <h2 class="section-title">Engineering Experience</h2>
+          <p class="section-subtitle">
+            Real-world discipline in high-availability power infrastructure, telemetry monitoring, diagnostic runbooks,
+            and safety-critical validation.
+          </p>
+        </div>
+
+        <div class="timeline-log">
+          <!-- Item 1 -->
+          <article class="log-entry reveal">
+            <div class="log-marker">
+              <span class="log-dot"></span>
+              <span class="log-line"></span>
+            </div>
+            <div class="log-card">
+              <div class="log-header">
+                <div>
+                  <span class="log-timestamp">JUNE 2023 • KADAVANTHRA, KERALA</span>
+                  <h3>KSEB 110 KV Substation — Engineering Intern</h3>
+                </div>
+                <span class="log-badge critical">HIGH-VOLTAGE TELEMETRY</span>
+              </div>
+              <ul class="log-bullets">
+                <li>Monitored real-time load distribution metrics and control room telemetry to maintain system
+                  stability, transformer/switchgear protection, and continuous uptime across critical power
+                  infrastructure.</li>
+                <li>Executed structured diagnostic checks and preventive maintenance protocols, building operational
+                  discipline in emergency fallback procedures and incident mitigation.</li>
+              </ul>
+              <button type="button" class="runbook-toggle" aria-expanded="false">
+                <span>+ View DevOps / SRE Transferable Protocol</span>
+              </button>
+              <div class="runbook-drawer" hidden>
+                <code>[SRE_MAPPING]</code> Control room telemetry monitoring -> Observability dashboards &amp; SLA
+                alerting; Preventive switchgear diagnostics -> Automated health checks &amp; incident runbooks.
+              </div>
+            </div>
+          </article>
+
+          <!-- Item 2 -->
+          <article class="log-entry reveal">
+            <div class="log-marker">
+              <span class="log-dot"></span>
+              <span class="log-line"></span>
+            </div>
+            <div class="log-card">
+              <div class="log-header">
+                <div>
+                  <span class="log-timestamp">MAY 2023 • PAMPAKUDA, KERALA</span>
+                  <h3>Leela Electricals — Technical Intern</h3>
+                </div>
+                <span class="log-badge">VALIDATION &amp; COMPLIANCE</span>
+              </div>
+              <ul class="log-bullets">
+                <li>Interpreted system architecture schematics and executed end-to-end testing and validation of
+                  single-phase and three-phase distribution deployments under strict safety and compliance standards.
+                </li>
+              </ul>
+              <button type="button" class="runbook-toggle" aria-expanded="false">
+                <span>+ View DevOps / SRE Transferable Protocol</span>
+              </button>
+              <div class="runbook-drawer" hidden>
+                <code>[SRE_MAPPING]</code> Schematic validation &amp; multi-phase deployment checks -> Pre-production
+                staging verification, smoke testing, and compliance gates.
+              </div>
+            </div>
+          </article>
+
+          <!-- Item 3 -->
+          <article class="log-entry reveal">
+            <div class="log-marker">
+              <span class="log-dot"></span>
+            </div>
+            <div class="log-card">
+              <div class="log-header">
+                <div>
+                  <span class="log-timestamp">INDUSTRIAL EXPOSURE • OOTY</span>
+                  <h3>Lauritz and Knudsen — Industrial Automation &amp; Systems Intern</h3>
+                </div>
+                <span class="log-badge">AUTOMATION SYSTEMS</span>
+              </div>
+              <ul class="log-bullets">
+                <li>Gained hands-on exposure to industrial automation workflows, automated control systems, and
+                  operational reliability engineering.</li>
+              </ul>
+              <button type="button" class="runbook-toggle" aria-expanded="false">
+                <span>+ View DevOps / SRE Transferable Protocol</span>
+              </button>
+              <div class="runbook-drawer" hidden>
+                <code>[SRE_MAPPING]</code> Automated control loops &amp; industrial reliability -> Infrastructure
+                automation, self-healing workflows, and deterministic execution.
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS, EDUCATION & LEADERSHIP -->
+    <section id="credentials" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-tag">// 05. VERIFIED CREDENTIALS &amp; TRAINING</div>
+          <h2 class="section-title">Certifications, Education &amp; Operations</h2>
+        </div>
+
+        <div class="certs-grid">
+          <div class="cert-card featured reveal">
+            <div class="cert-top">
+              <span class="cert-issuer">Zoople Technologies (Webcastle)</span>
+              <span class="cert-state ongoing">MODULES 1–4 DONE</span>
+            </div>
+            <h3>DevOps Engineering with AI</h3>
+            <p>Completed core training in DevOps Principles &amp; Lifecycle, Cloud Computing &amp; Virtualization (AWS
+              focus, Azure/GCP overview), Linux System Administration &amp; Shell Scripting, and Git/GitHub/GitLab.</p>
+          </div>
+
+          <div class="cert-card reveal">
+            <div class="cert-top">
+              <span class="cert-issuer">TocH Institute (TIST)</span>
+              <span class="cert-state">VERIFIED</span>
+            </div>
+            <h3>Advanced Python Certificate Course</h3>
+            <p>Scripting, modular problem solving, and workflow automation foundations.</p>
+          </div>
+
+          <div class="cert-card reveal">
+            <div class="cert-top">
+              <span class="cert-issuer">IIIT Kottayam</span>
+              <span class="cert-state">VERIFIED</span>
+            </div>
+            <h3>Data Science Essentials: Python-Powered Learning</h3>
+            <p>Python data manipulation, analytical pipelines, and structured computational workflows.</p>
+          </div>
+
+          <div class="cert-card reveal">
+            <div class="cert-top">
+              <span class="cert-issuer">TATA (Forage)</span>
+              <span class="cert-state">SIMULATION</span>
+            </div>
+            <h3>GenAI Powered Data Analytics Simulation</h3>
+            <p>Automated Python script generation for workflow optimization and structural summarization of unstructured
+              data.</p>
+          </div>
+
+          <div class="cert-card reveal">
+            <div class="cert-top">
+              <span class="cert-issuer">Deloitte (Forage)</span>
+              <span class="cert-state">SIMULATION</span>
+            </div>
+            <h3>Data Analytics Job Simulation</h3>
+            <p>Executed telemetry data modeling and engineered interactive business dashboards in Tableau.</p>
+          </div>
+
+          <div class="cert-card reveal">
+            <div class="cert-top">
+              <span class="cert-issuer">Tata Power Skill Dev. Institute</span>
+              <span class="cert-state">CERTIFIED</span>
+            </div>
+            <h3>Solar Supervisor Certification</h3>
+            <p>Renewable energy systems supervision, safety compliance, and operational reliability standards.</p>
+          </div>
+        </div>
+
+        <!-- Education + Leadership Split -->
+        <div class="edu-lead-grid">
+          <div class="panel-box reveal">
+            <div class="panel-kicker">EDUCATION // ACADEMIC CLUSTER</div>
+            <div class="edu-item">
+              <div class="edu-head">
+                <h4>TocH Institute of Science and Technology, Kerala</h4>
+                <span class="edu-year">Graduating 2026</span>
+              </div>
+              <p class="edu-degree">B.Tech in Electrical &amp; Computer Engineering</p>
+              <div class="coursework-chips">
+                <span>DBMS</span>
+                <span>Object-Oriented Programming</span>
+                <span>Internet of Things (IoT)</span>
+                <span>Embedded Systems</span>
+              </div>
+            </div>
+            <div class="edu-divider"></div>
+            <div class="edu-item">
+              <div class="edu-head">
+                <h4>Bhavan's Vidhya Mandir, Eroor</h4>
+                <span class="edu-year">2022 / 2020</span>
+              </div>
+              <p class="edu-degree">Class 12 (CBSE): 72% &bull; Class 10 (CBSE): 70%</p>
+            </div>
+          </div>
+
+          <div class="panel-box reveal" style="--delay: 100ms">
+            <div class="panel-kicker">LEADERSHIP &amp; HUMAN INTERFACES</div>
+            <div class="lead-list">
+              <div class="lead-item">
+                <span class="lead-bullet">01</span>
+                <div>
+                  <strong>Event Coordinator — Vidhyuth</strong>
+                  <p>Managed technical logistics &amp; operations for the national-level techfest.</p>
+                </div>
+              </div>
+              <div class="lead-item">
+                <span class="lead-bullet">02</span>
+                <div>
+                  <strong>Editorial Design Lead</strong>
+                  <p>Directed visual layout and publication workflows for the Department Magazine.</p>
+                </div>
+              </div>
+              <div class="lead-item">
+                <span class="lead-bullet">03</span>
+                <div>
+                  <strong>Active NCC Cadet</strong>
+                  <p>Leadership discipline, team coordination, and crisis readiness.</p>
+                </div>
+              </div>
+            </div>
+            <div class="lang-bar">
+              <span class="lang-label">LANGUAGES:</span>
+              <span class="lang-pill">English (Pro)</span>
+              <span class="lang-pill">Malayalam (Native)</span>
+              <span class="lang-pill">Hindi</span>
+              <span class="lang-pill">Tamil</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT & DISPATCH CONSOLE -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-tag">// 06. ESTABLISH CONNECTION</div>
+          <h2 class="section-title">Open a Dispatch Channel</h2>
+          <p class="section-subtitle">
+            Looking for an enthusiastic DevOps, Cloud Infrastructure, or SRE Intern/Engineer? Ping directly or send a
+            structured payload below.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-endpoints reveal">
+            <div class="endpoint-card">
+              <span class="ep-method">GMAIL</span>
+              <div class="ep-info">
+                <span class="ep-label">Email Endpoint (Gmail)</span>
+                <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=rpranav462@gmail.com" target="_blank"
+                  rel="noopener noreferrer" class="ep-val">rpranav462@gmail.com</a>
+              </div>
+              <button type="button" class="copy-btn" data-copy="rpranav462@gmail.com" title="Copy Email">Copy</button>
+            </div>
+
+            <div class="endpoint-card">
+              <span class="ep-method">TEL</span>
+              <div class="ep-info">
+                <span class="ep-label">Direct Line</span>
+                <a href="tel:+917012358490" class="ep-val">+91-7012358490</a>
+              </div>
+              <button type="button" class="copy-btn" data-copy="+91-7012358490" title="Copy Phone">Copy</button>
+            </div>
+
+            <div class="endpoint-card">
+              <span class="ep-method">GIT</span>
+              <div class="ep-info">
+                <span class="ep-label">GitHub</span>
+                <a href="https://github.com/PranavRj624" target="_blank" rel="noopener noreferrer"
+                  class="ep-val">github.com/PranavRj624</a>
+              </div>
+              <button type="button" class="copy-btn" data-copy="https://github.com/PranavRj624"
+                title="Copy GitHub URL">Copy</button>
+            </div>
+
+            <div class="endpoint-card">
+              <span class="ep-method">IN</span>
+              <div class="ep-info">
+                <span class="ep-label">LinkedIn</span>
+                <a href="https://linkedin.com/in/pranavr624" target="_blank" rel="noopener noreferrer"
+                  class="ep-val">linkedin.com/in/pranavr624</a>
+              </div>
+              <button type="button" class="copy-btn" data-copy="https://linkedin.com/in/pranavr624"
+                title="Copy LinkedIn URL">Copy</button>
+            </div>
+
+            <div class="location-banner">
+              <span class="tele-dot ok"></span>
+              <span>Base Node: <strong>Kochi, Kerala, India</strong> &bull; Open to Remote / Relocation</span>
+            </div>
+          </div>
+
+          <!-- Interactive Webhook Dispatch Form -->
+          <form class="dispatch-form reveal" id="dispatch-form" style="--delay: 100ms">
+            <div class="form-chrome">
+              <span>POST /api/v1/pranav/dispatch</span>
+              <span class="form-status-pill" id="form-status-pill">READY</span>
+            </div>
+
+            <div class="form-body">
+              <div class="form-row">
+                <div class="field">
+                  <label for="sender-name">sender_name</label>
+                  <input type="text" id="sender-name" name="name" placeholder="e.g. Hiring Manager / Tech Lead"
+                    required />
+                </div>
+                <div class="field">
+                  <label for="sender-email">reply_endpoint</label>
+                  <input type="email" id="sender-email" name="email" placeholder="name@company.com" required />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="sender-topic">dispatch_topic</label>
+                <select id="sender-topic" name="topic">
+                  <option value="DevOps / SRE Opportunity">DevOps / Cloud Infrastructure Role</option>
+                  <option value="Project Collaboration">Project / Automation Collaboration</option>
+                  <option value="General Inquiry">General Technical Inquiry</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="sender-msg">payload_message</label>
+                <textarea id="sender-msg" name="message" rows="4"
+                  placeholder="Write your message or opportunity details..." required></textarea>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">
+                  <span>Transmit Payload</span>
+                  <span class="btn-arrow">-&gt;</span>
+                </button>
+                <a id="gmail-compose-link"
+                  href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=rpranav462@gmail.com&amp;su=DevOps%20Opportunity%20for%20Pranav%20Raj"
+                  target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+                  <span>Open in Gmail</span>
+                </a>
+              </div>
+
+              <pre class="payload-preview" id="payload-preview" hidden></pre>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="status-beacon"></span>
+        <span>Pranav Raj &bull; DevOps &amp; Cloud Infrastructure Portfolio</span>
+      </div>
+      <div class="footer-theme-bar" role="group" aria-label="Colour Theme Menu">
+        <span class="footer-theme-label">Theme:</span>
+        <button type="button" class="footer-theme-btn active" data-set-theme="violet"><span class="theme-swatch swatch-violet"></span>Violet</button>
+        <button type="button" class="footer-theme-btn" data-set-theme="light"><span class="theme-swatch swatch-light"></span>Light</button>
+        <button type="button" class="footer-theme-btn" data-set-theme="emerald"><span class="theme-swatch swatch-emerald"></span>Emerald</button>
+        <button type="button" class="footer-theme-btn" data-set-theme="amber"><span class="theme-swatch swatch-amber"></span>Amber</button>
+        <button type="button" class="footer-theme-btn" data-set-theme="monochrome"><span class="theme-swatch swatch-monochrome"></span>Silver</button>
+        <button type="button" class="footer-theme-btn" data-set-theme="cyan"><span class="theme-swatch swatch-cyan"></span>Cyan</button>
+      </div>
+      <div class="footer-right">
+        <span>Built with Pure HTML5, CSS3 &amp; Vanilla JS</span>
+        <a href="#opening" class="back-top">^ top</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Architecture YAML Modal -->
+  <div class="modal-backdrop" id="yaml-modal" hidden aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="yaml-modal-title">
+      <div class="modal-header">
+        <span id="yaml-modal-title">indonav-deployment.yaml</span>
+        <button type="button" class="modal-close" id="yaml-modal-close" aria-label="Close Modal">&times;</button>
+      </div>
+      <pre class="modal-code"><code>apiVersion: infra.pranav.dev/v1
+kind: TelemetryPlatform
+metadata:
+  name: indonav-hospital-nav
+  environment: gps-denied-indoor
+  author: pranav-raj
+spec:
+  edgeSensors:
+    - type: IMU (Accelerometer + Gyroscope)
+    - type: PedestrianDeadReckoning (PDR)
+  cloudSync:
+    provider: Firebase Realtime Database
+    latencyTarget: "&lt;25ms"
+    consistency: event-driven-state-sync
+  controlPlane:
+    client: Android Studio Admin Dashboard
+    capabilities:
+      - live-telemetry-monitoring
+      - node-coordinate-tracking
+      - automated-location-simulation
+status:
+  uptime: healthy
+  verified: true</code></pre>
+    </div>
+  </div>
+
+  <!-- Command Palette (Ctrl + K) -->
+  <div class="modal-backdrop" id="cmd-modal" hidden aria-hidden="true">
+    <div class="cmd-palette" role="dialog" aria-modal="true" aria-label="Command Palette">
+      <div class="cmd-search-row">
+        <span class="cmd-prompt">&gt;</span>
+        <input type="text" id="cmd-search-input"
+          placeholder="Jump to section, switch theme, copy email, or run pipeline..." autocomplete="off" />
+        <kbd>ESC</kbd>
+      </div>
+      <ul class="cmd-list" id="cmd-list"></ul>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
